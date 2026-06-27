@@ -2,14 +2,23 @@
   "siteName": "tandh studio",
   "tagline": "Earth-born Kala Cotton, woven by hand in Kutch",
   "metaDescription": "Direct-from-loom Kala cotton apparel and handwoven fabric from Faradi village, Kutch. Bhujodi extra-weft weaving, natural plant dyes, zero irrigation cotton.",
-  "contactEmail": "hello@tandhstudio.example",
-  "wholesaleEmail": "wholesale@tandhstudio.example",
-  "phone": "+91 00000 00000",
+  "contactEmail": "tandh.studio.kala@gmail.com",
+  "wholesaleEmail": "tandh.studio.kala@gmail.com",
+  "phone": "+91 9737787484",
   "address": "Faradi, Mandvi, Kutch, Gujarat, India",
   "social": {
-    "instagram": "https://instagram.com/tandhstudio",
+    "instagram": "https://instagram.com/tandh.studio",
     "facebook": ""
   },
   "footerNote": "Direct from the loom in Faradi village, Kutch — no middlemen, no mass production.",
-  "wholesaleBlurb": "We work with a limited number of sustainable fashion brands on bulk fabric sourcing. If you're a brand interested in Kala cotton or Bhujodi handloom textiles at scale, write to us with your requirements."
+  "wholesaleBlurb": "We work with a limited number of sustainable fashion brands on bulk fabric sourcing. If you're a brand interested in Kala cotton or Bhujodi handloom textiles at scale, write to us with your requirements.",
+  "media": {
+    "logoUrl": "https://res.cloudinary.com/ddlzi8j6c/image/upload/v1782588945/tandh_log_new_qmzlqn.svg",
+    "heroImageUrl": "https://res.cloudinary.com/ddlzi8j6c/image/upload/v1782589723/image1_xdfkab.jpg",
+    "heroVideoUrl": "",
+    "categoryCovers": {
+      "fabric": "",
+      "shirts": ""
+    }
+  }
 }

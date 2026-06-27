@@ -4,12 +4,24 @@
 // from the database (see stockStore.ts) on top of whatever static
 // metadata.json says, since stock changes as orders come in and
 // metadata.json is otherwise static content.
+//
+// Image resolution: each entry in metadata.json's "images" array can
+// now be either a full Cloudinary (or any) URL — the recommended
+// approach — or, for backward compatibility, a plain filename that
+// resolves to a local file sitting in that product's own folder, the
+// old way. A URL is detected just by checking it starts with
+// "http://" or "https://"; everything else is treated as a local
+// filename like before.
 import fs from "fs";
 import path from "path";
 import type { Product, ProductMetadata } from "@/types";
 import { getLiveStock, getLiveStockMap } from "./stockStore";
 
 const PRODUCTS_DIR = path.join(process.cwd(), "public", "products");
+
+function isRemoteUrl(value: string): boolean {
+  return /^https?:\/\//i.test(value);
+}
 
 function isDir(p: string): boolean {
   try {
@@ -44,12 +56,21 @@ function loadProductFolderRaw(category: string, productId: string): RawProduct |
     }
 
     const images = Array.isArray(meta.images) ? meta.images : [];
-    const imagePaths = images
-      .filter((img) => fs.existsSync(path.join(productDir, img)))
-      .map((img) => `/products/${category}/${productId}/${img}`);
+    const imagePaths: string[] = [];
+    for (const img of images) {
+      if (isRemoteUrl(img)) {
+        imagePaths.push(img);
+      } else if (fs.existsSync(path.join(productDir, img))) {
+        imagePaths.push(`/products/${category}/${productId}/${img}`);
+      } else {
+        console.warn(
+          `[productLoader] ${category}/${productId}: image "${img}" is neither a full URL nor a file found in its folder.`
+        );
+      }
+    }
 
     if (images.length > 0 && imagePaths.length === 0) {
-      console.warn(`[productLoader] ${category}/${productId}: none of its listed images exist on disk.`);
+      console.warn(`[productLoader] ${category}/${productId}: none of its listed images could be resolved.`);
     }
 
     return {

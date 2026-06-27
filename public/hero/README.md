@@ -1,36 +1,36 @@
-Drop a file in here with one of these exact names, and it's used on
-the homepage automatically — no code change needed.
+There are two ways to set the homepage hero background — pick whichever
+fits how you're hosting images.
 
-## Video (takes priority over an image if both exist)
-```
-hero-video.mp4
-```
-or
-```
-hero-video.webm
-```
-Recommended: landscape orientation, short loop (5-15 seconds is
-plenty — it's a background, not a feature video), and keep the file
-size reasonable (a few MB, not tens of MB) since it has to load before
-anyone sees the homepage. It plays muted and looping automatically —
-browsers (especially on mobile) block autoplay entirely unless a video
-is muted, so there's no audio control built in for this background.
+## Option 1 (recommended): Cloudinary / any URL
 
-## Image (used only if no video is present)
-```
-hero-image.jpg
-hero-image.jpeg
-hero-image.png
-hero-image.webp
-```
-Recommended: at least 1600px wide, landscape orientation (this banner
-is wide and not very tall). A photo of your father weaving works well
-here — it's exactly the kind of "texture of the craft" image the brief
-called for.
+Set it in `src/content/brand.json`, under `media`:
 
-## Neither file present
-The homepage falls back to a generated woven-pattern background, so
-nothing breaks while you're still sourcing photos/video.
+```json
+"media": {
+  "heroVideoUrl": "https://res.cloudinary.com/your-cloud/video/upload/loom.mp4",
+  "heroImageUrl": "https://res.cloudinary.com/your-cloud/image/upload/loom.jpg"
+}
+```
 
-## To remove a custom hero and go back to the generated pattern
-Just delete the file from this folder and redeploy/refresh.
+`heroVideoUrl` wins if both are set. Works with any image/video URL,
+not just Cloudinary — but Cloudinary's free tier is a good fit if you
+don't already have somewhere to host these.
+
+## Option 2 (local file, no URL needed)
+
+Only used if neither URL above is set. Drop a file in this folder:
+```
+hero-video.mp4   (or .webm)
+hero-image.jpg   (or .jpeg/.png/.webp)
+```
+Video takes priority over image. Good for a quick local test before
+you've uploaded anything anywhere.
+
+## Neither set
+
+Falls back to a generated woven-pattern background — nothing breaks
+while you're still sourcing real photos/video.
+
+Recommended footage: landscape orientation, photo at least 1600px
+wide; video a short loop (5-15s), kept to a few MB so it loads fast.
+A photo of your father weaving fits exactly what this section is for.

@@ -21,6 +21,7 @@ export function TopNav() {
   const { data: session } = useSession();
 
   return (
+    <>
     <header className="sticky top-0 z-40 bg-weave/95 backdrop-blur-sm border-b border-line safe-top">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Logo />
@@ -83,16 +84,34 @@ export function TopNav() {
           </button>
         </div>
       </div>
+    </header>
 
-      {/* Mobile slide-out menu */}
+      {/* Mobile slide-out menu — rendered OUTSIDE <header> on purpose.
+          <header> has `backdrop-blur-sm` on it, and per the CSS spec
+          any element with a non-none filter/backdrop-filter/transform
+          becomes the containing block for its `position: fixed`
+          descendants. Nested inside <header>, "fixed" here would
+          silently anchor to header's own small (nav-bar-height) box
+          instead of the real viewport — collapsing the panel to that
+          height and clipping everything below it out of view. That
+          was the actual bug; this is the fix.
+
+          Both layers below are independently `fixed` (not nested
+          inside a shared `fixed` wrapper) and anchored with
+          `inset-y-0` rather than `top-0 h-full` — percentage/`h-full`
+          heights inside fixed-position layers are also unreliable on
+          mobile, separately from the issue above, because the visual
+          viewport height changes as the browser's address bar
+          shows/hides. `inset-y-0` anchors both edges directly, which
+          doesn't have that failure mode either. */}
       {menuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <>
           <div
-            className="absolute inset-0 bg-ink/60 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-ink/60 backdrop-blur-sm lg:hidden"
             onClick={() => setMenuOpen(false)}
             aria-hidden="true"
           />
-          <div className="absolute right-0 top-0 h-full w-[78%] max-w-xs bg-weave border-l-2 border-terracotta shadow-2xl p-6 flex flex-col gap-1 safe-top">
+          <div className="fixed right-0 inset-y-0 z-50 w-[78%] max-w-xs bg-weave border-l-2 border-terracotta shadow-2xl p-6 flex flex-col gap-1 overflow-y-auto safe-top lg:hidden">
             <div className="flex items-center justify-between mb-8">
               <Logo size={30} />
               <button
@@ -138,8 +157,8 @@ export function TopNav() {
               )}
             </div>
           </div>
-        </div>
+        </>
       )}
-    </header>
+    </>
   );
 }

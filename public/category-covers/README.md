@@ -1,18 +1,32 @@
-Drop a photo in here named after the category's folder name under
-public/products/ (the same slug that appears in the URL, e.g.
-/categories/fabric), and it's used as that category card's background
-on the homepage automatically.
+Two ways to set each category card's background photo on the homepage.
 
+## Option 1 (recommended): Cloudinary / any URL
+
+Set it in `src/content/brand.json`, under `media.categoryCovers`,
+keyed by category slug (the same slug as the folder name under
+`public/products/`):
+
+```json
+"media": {
+  "categoryCovers": {
+    "fabric": "https://res.cloudinary.com/your-cloud/image/upload/fabric-cover.jpg",
+    "shirts": "https://res.cloudinary.com/your-cloud/image/upload/shirts-cover.jpg"
+  }
+}
 ```
-fabric.jpg     → background for the "Fabrics" card
-shirts.jpg     → background for the "Apparel" card
+
+## Option 2 (local file, no URL needed)
+
+Only used for a category if no URL is set above. Drop a photo in this
+folder named after the slug:
 ```
-(`.jpeg`, `.png`, and `.webp` also work — just match the category slug
-as the filename.)
+fabric.jpg   (or .jpeg/.png/.webp)
+shirts.jpg
+```
 
-Recommended: landscape, roughly 16:10 aspect ratio, at least 1200px
-wide — these cards are wide and not very tall.
+## Neither set for a given category
 
-If a category has no matching file here, that card just uses the
-existing woven-pattern background instead, so nothing breaks while
-you're still sourcing photos.
+That card just keeps the woven-pattern background — nothing breaks
+while you're still sourcing photos.
+
+Recommended: landscape, roughly 16:10, at least 1200px wide.

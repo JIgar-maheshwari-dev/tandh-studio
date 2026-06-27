@@ -96,7 +96,8 @@ tandh-studio/
 ## Adding / removing products
 
 1. Create a folder: `public/products/<category>/<product-id>/`
-2. Drop in images: `image1.jpg`, `image2.jpg`, ...
+2. Upload your product photos to Cloudinary (or wherever you're
+   hosting images) and grab their URLs.
 3. Add `metadata.json`:
 
 ```json
@@ -119,17 +120,37 @@ tandh-studio/
   "moq": 1,
   "moqUnit": "pieces",
   "moqStep": 1,
-  "images": ["image1.jpg", "image2.jpg"],
+  "images": [
+    "https://res.cloudinary.com/your-cloud/image/upload/shirt-front.jpg",
+    "https://res.cloudinary.com/your-cloud/image/upload/shirt-back.jpg"
+  ],
   "featured": true,
   "newArrival": false,
   "sizes": ["S", "M", "L", "XL"]
 }
 ```
 
+**Why Cloudinary (or any URL) instead of local files**: the original
+version of this project had you drop image files directly into each
+product's folder, but that ties images to wherever the app happens to
+be deployed and doesn't get you any image optimization/CDN — a real
+image host fixes both. [Cloudinary's free tier](https://cloudinary.com)
+works well for this and needs no backend integration: upload through
+their dashboard (or their own upload widget) and paste the resulting
+URL straight into `images`.
+
+**Local files still work too**, for backward compatibility — if an
+entry in `images` isn't a full `http(s)://` URL, it's treated as a
+filename and resolved the old way, relative to that product's own
+folder (so `"images": ["image1.jpg"]` with a real `image1.jpg` sitting
+next to `metadata.json` still works). You can mix the two styles across
+different products if you're migrating gradually.
+
 Delete the folder to remove a product. Restart `npm run dev` (or just
 refresh — the dev server picks up new folders on the next request) to
 see changes. No database entry needed for the catalog content above —
-it's read live from disk.
+it's read live from disk (only `images` URLs themselves are fetched
+from wherever you hosted them, same as any other website).
 
 **Fabric-style MOQ** (minimum 2 metres, half-metre increments):
 ```json
@@ -363,28 +384,38 @@ or without code changes.
 
 ## Homepage hero & category photos
 
-Both are file-drop configurable — no code changes needed:
+Both support two approaches — pick whichever fits how you're hosting
+images:
 
 - **Hero background** (behind the "Explore Earth-Born Kala Cotton"
-  text): drop a video at `public/hero/hero-video.mp4` (or `.webm`), or
-  a photo at `public/hero/hero-image.jpg` (`.jpeg`/`.png`/`.webp` also
-  work). Video takes priority if both exist. Neither file present →
-  falls back to the built-in generated pattern automatically.
-- **Fabrics / Apparel card backgrounds** on the homepage: drop a photo
-  at `public/category-covers/<slug>.jpg`, where `<slug>` matches the
-  category folder name under `public/products/` (so `fabric.jpg` and
-  `shirts.jpg` for the current categories). Missing file for a given
-  category → that card just keeps the woven-pattern background.
+  text): set `media.heroImageUrl` or `media.heroVideoUrl` in
+  `src/content/brand.json` to a Cloudinary (or any) URL — video wins if
+  both are set. Or, without any URL hosting, drop a local file at
+  `public/hero/hero-video.mp4` (or `hero-image.jpg`, etc.) the old way.
+  Neither set → falls back to the built-in generated pattern
+  automatically.
+- **Fabrics / Apparel card backgrounds** on the homepage: set
+  `media.categoryCovers.<slug>` in `brand.json` to a URL, where
+  `<slug>` matches the category folder name under `public/products/`
+  (so `fabric` and `shirts` for the current categories) — or drop a
+  local file at `public/category-covers/<slug>.jpg` the old way.
+  Neither set for a given category → that card keeps the woven-pattern
+  background.
 
-Full naming details and recommended dimensions are in the README.md
-files inside each of those two folders.
+Full details and recommended dimensions are in the README.md files
+inside `public/hero/`, `public/category-covers/`, and `public/logo/`
+(the brand logo works the same way — `media.logoUrl` in `brand.json`,
+or replace the local file in `public/logo/`).
 
-**One thing to know about timing:** locally with `npm run dev`, a
-dropped-in file shows up the moment you refresh the page. On a
-deployed copy (Render, etc.), the homepage is built once at deploy
-time, so a new photo won't appear until the next deploy — which
-already happens automatically on every `git push` (see DEPLOY.md), so
-in practice it's: commit, push, wait for the build to finish, refresh.
+**One thing to know about timing:** `brand.json` is bundled into the
+app at build time (it's a config file, not a database value), so
+editing it — including these media URLs — needs a rebuild to take
+effect, same as any other code change. Locally with `npm run dev`,
+that's just a refresh; on a deployed copy, that's the same
+commit-push-wait-for-build cycle as everything else (see DEPLOY.md).
+This is different from stock, which really does update instantly with
+no rebuild, since that's a live database read on every request rather
+than bundled config — see "Stock management" above for that distinction.
 
 ---
 
@@ -394,10 +425,13 @@ in practice it's: commit, push, wait for the build to finish, refresh.
   paragraphs, and the three stat numbers all come from there.
 - **Site name, tagline, contact emails, footer note, wholesale blurb,
   social links**: `src/content/brand.json`.
-- **Logo / favicon**: replace `public/logo/logo.svg` with your real
-  mark (square, works at small sizes). Regenerate `src/app/favicon.ico`
-  from the same mark with any favicon generator, or ask for help
-  regenerating it from a new logo file.
+- **Logo / favicon**: set `media.logoUrl` in `brand.json` to a
+  Cloudinary URL, or replace `public/logo/logo.svg` with your real mark
+  locally (square, works at small sizes) if you'd rather not host it
+  externally. Regenerate `src/app/favicon.ico` from the same mark with
+  any favicon generator, or ask for help regenerating it from a new
+  logo file — the favicon is separate from `<Logo />` and needs its own
+  update either way.
 
 ---
 

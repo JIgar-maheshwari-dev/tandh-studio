@@ -23,7 +23,11 @@
   "moq": 2,
   "moqUnit": "meters",
   "moqStep": 0.5,
-  "images": ["image1.jpg", "image2.jpg", "image3.jpg"],
+  "images": [
+    "https://res.cloudinary.com/ddlzi8j6c/image/upload/v1782590246/IMG-20260311-WA0012_jr0puw.jpg",
+    "https://res.cloudinary.com/ddlzi8j6c/image/upload/v1782590302/IMG-20260311-WA0008_dbzogf.jpg",
+    "https://res.cloudinary.com/ddlzi8j6c/image/upload/v1782590336/IMG-20260311-WA0014_qyp6or.jpg"
+  ],
   "featured": true,
   "newArrival": false
 }
