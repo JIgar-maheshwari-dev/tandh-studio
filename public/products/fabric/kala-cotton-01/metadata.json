@@ -1,33 +1,58 @@
 {
   "id": "kala-cotton-01",
-  "title": "Kala Cotton — Natural Weave",
-  "subtitle": "Bhujodi Extra-Weft Motif, Hand-Spun",
-  "price": 1200,
+  "title": "Plain Undyed Kala Cotton Fabric",
+  "subtitle": "100% Handwoven • Natural Base Shade • Undyed",
+  "price": 450,
   "priceUnit": "per meter",
   "currency": "INR",
   "category": "fabric",
-  "description": "Woven on traditional pit-looms in Bhujodi village, this Kala Cotton fabric carries the weight of centuries. The extra-weft geometric motifs — triangles, chevrons, and diamond grids — are woven directly into the base cloth, not printed or embroidered. Each meter takes a skilled weaver approximately four hours to complete.",
-  "craftStory": "Kala Cotton is a drought-resistant, rain-fed variety grown exclusively in the Kutch district of Gujarat. Unlike hybrid cottons, it requires no irrigation or pesticides, making it one of the most ecologically sound fibres in the world. Our weavers are second and third-generation artisans from the Vankar community of Bhujodi.",
-  "weaveType": "Bhujodi extra-weft, hand-thrown shuttle pit-loom",
-  "dyeProcess": "Left in its natural off-white state — undyed, to show the raw fibre. Other colourways in this line use Babool bark mordant dyeing.",
-  "careInstructions": "Cold hand-wash separately. Shade dry only — avoid direct sunlight and tumble drying. Iron on medium heat, reverse side.",
+
+  "description": "Handwoven from 100% Kala Cotton, this plain fabric showcases the natural off-white base shade of the fibre without any dyes or chemical treatments. Woven by skilled artisans in Kutch, Gujarat, it offers a soft texture, breathable comfort, and a timeless minimal aesthetic suitable for apparel, home textiles, scarves, and craft projects.",
+
+  "craftStory": "Kala Cotton is an indigenous, rain-fed cotton variety native to the Kutch region of Gujarat. Known for its resilience and minimal water requirement, it is woven on traditional handlooms by local artisan families. This fabric is left completely undyed, preserving the authentic colour and texture of the natural fibre.",
+
+  "weaveType": "Plain handwoven weave on traditional handloom",
+
+  "dyeProcess": "Undyed — natural base shade of Kala Cotton with no bleaching or chemical dyeing.",
+
+  "careInstructions": "Cold hand wash separately using a mild detergent. Dry in shade. Iron on medium heat. Avoid bleach and tumble drying.",
+
   "details": [
     "Width: 44 inches",
-    "Weight: 180 GSM",
     "Composition: 100% Kala Cotton",
-    "Wash Care: Cold hand-wash, shade dry",
-    "Dye: Naturally mordanted plant-based dyes"
+    "Natural undyed base shade",
+    "Soft, breathable & lightweight",
+    "Suitable for apparel, scarves, home textiles and craft projects",
+    "Wash Care: Gentle cold hand wash, shade dry"
   ],
-  "tags": ["Kala Cotton", "Bhujodi", "Extra-weft", "Natural dye", "Handloom", "Kutch"],
-  "badges": ["100% Organic", "Rain-fed Crop", "Artisan Made"],
+
+  "tags": [
+    "Kala Cotton",
+    "Handwoven",
+    "Undyed",
+    "Natural Base Shade",
+    "Handloom",
+    "Kutch",
+    "Sustainable",
+    "Plain Fabric"
+  ],
+
+  "badges": [
+    "100% Handwoven",
+    "Undyed",
+    "Rain-fed Cotton"
+  ],
+
   "moq": 2,
   "moqUnit": "meters",
   "moqStep": 0.5,
+
   "images": [
-    "https://res.cloudinary.com/ddlzi8j6c/image/upload/v1782590246/IMG-20260311-WA0012_jr0puw.jpg",
-    "https://res.cloudinary.com/ddlzi8j6c/image/upload/v1782590302/IMG-20260311-WA0008_dbzogf.jpg",
-    "https://res.cloudinary.com/ddlzi8j6c/image/upload/v1782590336/IMG-20260311-WA0014_qyp6or.jpg"
+	"https://res.cloudinary.com/ddlzi8j6c/image/upload/v1782590246/IMG-20260311-WA0012_jr0puw.jpg",
+   	"https://res.cloudinary.com/ddlzi8j6c/image/upload/v1782590302/IMG-20260311-WA0008_dbzogf.jpg",
+    	"https://res.cloudinary.com/ddlzi8j6c/image/upload/v1782590336/IMG-20260311-WA0014_qyp6or.jpg"
   ],
+
   "featured": true,
   "newArrival": false
 }
